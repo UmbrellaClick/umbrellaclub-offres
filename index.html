@@ -36,7 +36,7 @@
   .marque { font-weight: 900; font-size: 22px; direction: ltr; }
   .marque span { color: var(--amber-d); }
   header .wa { margin-inline-start: auto; }
-  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; cursor: pointer; text-decoration: none; font-family: inherit;
+  .btn { white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; cursor: pointer; text-decoration: none; font-family: inherit;
     font-weight: 800; font-size: 17px; border-radius: 14px; padding: 12px 22px; transition: transform .15s, box-shadow .15s; }
   .btn:hover { transform: translateY(-1px); }
   .btn-p { background: linear-gradient(160deg, #fbbf24, var(--amber-d)); color: #fff; box-shadow: 0 10px 24px rgba(217,119,6,.3); }
@@ -132,6 +132,16 @@
   details p { color: var(--muted); margin-top: 8px; }
   .faq { max-width: 760px; margin: 26px auto 0; }
 
+  /* bouton flottant vers le formulaire */
+  .flottant { position: fixed; bottom: 16px; left: 50%; transform: translate(-50%, 0); z-index: 20; display: flex; align-items: center; gap: 10px;
+    background: linear-gradient(160deg, #fbbf24, var(--amber-d)); color: #fff; text-decoration: none; font-weight: 900; font-size: 18px;
+    padding: 14px 26px; border-radius: 40px; box-shadow: 0 12px 30px rgba(217,119,6,.45); white-space: nowrap; transition: opacity .3s, transform .3s; }
+  .flottant small { display: block; font-size: 13px; font-weight: 700; opacity: .9; }
+  .flottant .fleche { font-size: 22px; animation: rebond 1.4s ease-in-out infinite; }
+  @keyframes rebond { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(5px); } }
+  .flottant.cache { opacity: 0; transform: translate(-50%, 120%); pointer-events: none; }
+  body { padding-bottom: 90px; }
+  #demande form { scroll-margin-top: 80px; }
   footer { background: #1c1917; color: #e7e5e4; padding: 34px 0; font-size: 15px; }
   footer .wrap { display: flex; flex-wrap: wrap; gap: 18px; justify-content: space-between; align-items: center; }
   footer b { color: #fbbf24; }
@@ -148,6 +158,8 @@
     .grille { grid-template-columns: 1fr; }
     .atouts { grid-template-columns: 1fr; }
     header .marque { font-size: 19px; }
+    header .entete-cta { display: none; }
+    header .btn-wa { margin-inline-start: auto; }
     form { padding: 18px; }
   }
 </style>
@@ -158,7 +170,8 @@
   <div class="wrap">
     <img src="media/logo.png" alt="">
     <div class="marque">Umbrella<span>Club</span></div>
-    <a class="btn btn-wa wa" href="https://wa.me/213554365615" target="_blank" rel="noopener">💬 واتساب</a>
+    <a class="btn btn-p entete-cta" href="#demande" style="margin-inline-start:auto;padding:9px 16px;font-size:15px">📝 اطلب الآن</a>
+    <a class="btn btn-wa" href="https://wa.me/213554365615" target="_blank" rel="noopener">💬 واتساب</a>
   </div>
 </header>
 
@@ -299,6 +312,8 @@
   </div>
 </section>
 
+<a class="flottant" id="flottant" href="#demande"><span class="fleche">⬇</span><span>اطلب تجربتك المجانية<small>املأ معلوماتك في دقيقة واحدة</small></span></a>
+
 <footer>
   <div class="wrap">
     <div><div class="marque" style="color:#fff">Umbrella<span>Club</span></div><small>برنامج تسيير النوادي وقاعات الرياضة — صُنع في الجزائر</small></div>
@@ -334,6 +349,12 @@
     $("demande").scrollIntoView({ behavior: "smooth" });
     setTimeout(() => $("nom").focus({ preventScroll: true }), 600);
   }));
+
+  // ── Bouton flottant : visible tant que le formulaire n'est pas à l'écran ──
+  const flottant = $("flottant");
+  if ("IntersectionObserver" in window) {
+    new IntersectionObserver(e => flottant.classList.toggle("cache", e[0].isIntersecting), { threshold: 0.15 }).observe($("demande"));
+  }
 
   // ── Provenance (utm de la publicité) ──
   const q = new URLSearchParams(location.search);
