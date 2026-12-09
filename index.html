@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>UmbrellaClub — النسخة الكاملة: الباقات والأسعار</title>
+<meta name="description" content="برنامج تسيير النوادي وقاعات الرياضة في الجزائر: الاشتراكات، الدخول بالبطاقة، الحضور من الهاتف، الأحزمة والاختبارات، المالية. جرّبه 15 يوماً مجاناً.">
+<meta property="og:title" content="UmbrellaClub — سيّر ناديك بالكامل من مكان واحد">
+<meta property="og:description" content="الباقات والأسعار — جرّب النسخة الكاملة 15 يوماً مجاناً.">
+<meta property="og:image" content="media/affiche.jpg">
+<meta name="theme-color" content="#d97706">
+<link rel="icon" href="media/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --amber: #f59e0b; --amber-d: #d97706; --amber-dd: #b45309; --amber-bg: #fff7e6;
+    --txt: #1c1917; --muted: #57534e; --soft: #78716c; --line: #e7e5e4; --card: #ffffff; --bg: #fffbf3;
+    --ok: #16a34a; --ok-bg: #dcfce7; --err: #dc2626; --err-bg: #fee2e2;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body { font-family: "Tajawal", "Segoe UI", Tahoma, sans-serif; color: var(--txt); background: var(--bg); line-height: 1.6; }
+  bdi { direction: ltr; unicode-bidi: isolate; }
+  a { color: inherit; }
+  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+  section { padding: 56px 0; }
+  h2 { font-size: clamp(28px, 5vw, 40px); font-weight: 900; line-height: 1.25; text-align: center; }
+  h2 em, h1 em { font-style: normal; color: var(--amber-d); }
+  .sous { text-align: center; color: var(--muted); font-size: 18px; margin-top: 8px; }
+
+  /* entête */
+  header { position: sticky; top: 0; z-index: 10; background: rgba(255,251,243,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
+  header .wrap { display: flex; align-items: center; gap: 12px; height: 64px; }
+  header img { width: 40px; height: 40px; border-radius: 10px; }
+  .marque { font-weight: 900; font-size: 22px; direction: ltr; }
+  .marque span { color: var(--amber-d); }
+  header .wa { margin-inline-start: auto; }
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; border: 0; cursor: pointer; text-decoration: none; font-family: inherit;
+    font-weight: 800; font-size: 17px; border-radius: 14px; padding: 12px 22px; transition: transform .15s, box-shadow .15s; }
+  .btn:hover { transform: translateY(-1px); }
+  .btn-p { background: linear-gradient(160deg, #fbbf24, var(--amber-d)); color: #fff; box-shadow: 0 10px 24px rgba(217,119,6,.3); }
+  .btn-s { background: #fff; color: var(--amber-dd); border: 2px solid var(--amber); }
+  .btn-wa { background: #16a34a; color: #fff; padding: 9px 16px; font-size: 15px; }
+
+  /* accroche */
+  .hero { background: radial-gradient(circle at 90% 0%, rgba(251,191,36,.3), transparent 40%), radial-gradient(circle at 0% 100%, rgba(245,158,11,.18), transparent 45%); padding: 48px 0 56px; }
+  .hero .wrap { display: grid; grid-template-columns: 1.1fr .9fr; gap: 36px; align-items: center; }
+  .pastille { display: inline-block; background: var(--amber-bg); border: 2px solid var(--amber); color: #92400e; border-radius: 40px; padding: 4px 16px; font-weight: 800; font-size: 15px; }
+  h1 { font-size: clamp(34px, 6vw, 56px); font-weight: 900; line-height: 1.15; margin-top: 14px; }
+  .hero p { font-size: 19px; color: var(--muted); margin-top: 14px; }
+  .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+  .garanties { display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 20px; color: var(--muted); font-size: 15px; font-weight: 700; }
+  .garanties span::before { content: "✓ "; color: var(--ok); font-weight: 900; }
+  .video { border-radius: 22px; overflow: hidden; box-shadow: 0 24px 50px rgba(120,80,20,.22); border: 3px solid #fff; background: #000; aspect-ratio: 4 / 5; max-height: 560px; margin: 0 auto; width: 100%; }
+  .video video { width: 100%; height: 100%; display: block; object-fit: cover; }
+
+  /* tarifs */
+  .bascule { display: flex; flex-direction: column; align-items: center; margin-top: 26px; gap: 10px; }
+  .bascule .boite { display: inline-flex; background: #fff; border: 2px solid var(--amber); border-radius: 40px; padding: 5px; box-shadow: 0 8px 22px rgba(217,119,6,.15); }
+  .bascule button { border: 0; background: transparent; font-family: inherit; font-weight: 900; font-size: 19px; padding: 10px 28px; border-radius: 30px; cursor: pointer; color: var(--muted); }
+  .bascule button.on { background: var(--amber-d); color: #fff; }
+  .bascule .astuce { background: var(--ok-bg); color: #166534; border: 1.5px solid var(--ok); border-radius: 30px; padding: 6px 16px; font-weight: 800; font-size: 16px;
+    animation: pulse 2s ease-in-out infinite; }
+  @keyframes pulse { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+  .equiv { font-size: 15px; color: var(--muted); font-weight: 700; }
+  .offres { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; margin-top: 30px; }
+  .offre { background: var(--card); border: 2px solid var(--line); border-radius: 24px; padding: 26px 22px 22px; position: relative; display: flex; flex-direction: column; }
+  .offre.top { border-color: var(--amber); background: linear-gradient(180deg, var(--amber-bg), #fff 40%); box-shadow: 0 18px 40px rgba(217,119,6,.15); }
+  .ruban { position: absolute; top: -15px; left: 50%; transform: translateX(-50%); background: var(--amber-d); color: #fff; font-weight: 900; font-size: 14px; padding: 4px 14px; border-radius: 20px; white-space: nowrap; }
+  .offre h3 { font-size: 26px; font-weight: 900; }
+  .offre .pour { color: var(--soft); font-size: 15px; }
+  .prix { margin: 16px 0 4px; display: flex; align-items: baseline; gap: 6px; }
+  .prix b { font-size: 42px; font-weight: 900; color: var(--amber-d); }
+  .prix span { color: var(--muted); font-weight: 700; }
+  .eco { font-size: 15px; color: var(--ok); font-weight: 800; min-height: 46px; }
+  .offre ul { list-style: none; margin: 14px 0 20px; flex: 1; }
+  .offre li { padding: 5px 0; font-size: 16px; border-bottom: 1px dashed var(--line); }
+  .offre li::before { content: "✓"; color: var(--ok); font-weight: 900; margin-inline-end: 8px; }
+  .offre .btn { width: 100%; }
+  .bandeau { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 24px; }
+  .bandeau div { background: var(--amber-bg); border: 1.5px solid #fcd34d; border-radius: 18px; padding: 14px 16px; text-align: center; }
+  .bandeau b { display: block; color: var(--amber-dd); font-size: 19px; }
+  .bandeau span { color: var(--muted); font-size: 15px; }
+
+  /* atouts */
+  .atouts { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-top: 30px; }
+  .atout { background: #fff; border: 1.5px solid var(--line); border-radius: 18px; padding: 18px; }
+  .atout i { font-style: normal; font-size: 28px; }
+  .atout b { display: block; font-size: 18px; margin-top: 6px; }
+  .atout span { color: var(--muted); font-size: 15px; }
+
+  /* téléphone */
+  .etapes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; margin-top: 28px; counter-reset: e; }
+  .etape { background: #fff; border-radius: 18px; padding: 20px; border: 1.5px solid var(--line); position: relative; padding-top: 30px; }
+  .etape::before { counter-increment: e; content: counter(e); position: absolute; top: -18px; right: 18px; width: 40px; height: 40px; border-radius: 50%;
+    background: linear-gradient(160deg, #fbbf24, var(--amber-d)); color: #fff; font-weight: 900; display: flex; align-items: center; justify-content: center; font-size: 20px; }
+  .etape b { font-size: 18px; }
+  .etape p { color: var(--muted); font-size: 15px; }
+
+  /* formulaire */
+  #demande { background: linear-gradient(180deg, transparent, var(--amber-bg)); }
+  form { background: #fff; border: 2px solid var(--line); border-radius: 26px; padding: 26px; max-width: 720px; margin: 28px auto 0; box-shadow: 0 18px 40px rgba(120,80,20,.08); }
+  .grille { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+  .champ { display: flex; flex-direction: column; gap: 6px; }
+  .champ.large { grid-column: 1 / -1; }
+  label { font-weight: 800; font-size: 15px; }
+  label i { font-style: normal; color: var(--err); }
+  input, select, textarea { font-family: inherit; font-size: 16px; border: 2px solid var(--line); border-radius: 12px; padding: 11px 12px; background: #fff; color: var(--txt); width: 100%; }
+  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--amber); box-shadow: 0 0 0 3px rgba(245,158,11,.2); }
+  input.ltr { direction: ltr; text-align: right; }
+  .choix { display: flex; flex-wrap: wrap; gap: 8px; }
+  .choix label { font-weight: 700; border: 2px solid var(--line); border-radius: 12px; padding: 8px 14px; cursor: pointer; display: flex; gap: 6px; align-items: center; }
+  .choix input { width: auto; }
+  .choix label:has(input:checked) { border-color: var(--amber); background: var(--amber-bg); }
+  .accord { display: flex; gap: 10px; align-items: flex-start; font-weight: 500; font-size: 14px; color: var(--muted); }
+  .accord input { width: 20px; height: 20px; margin-top: 3px; flex: none; }
+  .piege { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); opacity: 0; pointer-events: none; }
+  html, body { overflow-x: hidden; }
+  .envoi { margin-top: 18px; width: 100%; font-size: 19px; padding: 15px; }
+  .msg { margin-top: 14px; border-radius: 14px; padding: 14px; font-weight: 700; display: none; }
+  .msg.ok { display: block; background: var(--ok-bg); color: #166534; border: 1.5px solid var(--ok); }
+  .msg.err { display: block; background: var(--err-bg); color: #991b1b; border: 1.5px solid var(--err); }
+  .merci { text-align: center; padding: 20px 6px; }
+  .merci .gros { font-size: 54px; }
+  .merci h3 { font-size: 28px; font-weight: 900; margin-top: 6px; }
+  .merci p { color: var(--muted); margin: 10px 0 18px; }
+
+  /* questions */
+  details { background: #fff; border: 1.5px solid var(--line); border-radius: 16px; padding: 14px 18px; margin-top: 10px; }
+  summary { font-weight: 800; font-size: 17px; cursor: pointer; }
+  details p { color: var(--muted); margin-top: 8px; }
+  .faq { max-width: 760px; margin: 26px auto 0; }
+
+  footer { background: #1c1917; color: #e7e5e4; padding: 34px 0; font-size: 15px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 18px; justify-content: space-between; align-items: center; }
+  footer b { color: #fbbf24; }
+  footer small { display: block; color: #a8a29e; margin-top: 6px; }
+
+  @media (max-width: 860px) {
+    .hero .wrap { grid-template-columns: 1fr; }
+    .video { max-width: 420px; }
+    .offres, .bandeau, .etapes { grid-template-columns: 1fr; }
+    .atouts { grid-template-columns: 1fr 1fr; }
+    .offres { gap: 26px; }
+  }
+  @media (max-width: 520px) {
+    .grille { grid-template-columns: 1fr; }
+    .atouts { grid-template-columns: 1fr; }
+    header .marque { font-size: 19px; }
+    form { padding: 18px; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <img src="media/logo.png" alt="">
+    <div class="marque">Umbrella<span>Club</span></div>
+    <a class="btn btn-wa wa" href="https://wa.me/213554365615" target="_blank" rel="noopener">💬 واتساب</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <span class="pastille">النسخة الكاملة · جديد</span>
+      <h1>سيّر ناديك أو قاعتك الرياضية <em>بالكامل</em>… من مكان واحد</h1>
+      <p>الاشتراكات، الدخول بالبطاقة، الحضور من الهاتف، الأحزمة والاختبارات، المالية وأجور المدربين — في برنامج واحد سهل، بالعربية والفرنسية.</p>
+      <div class="actions">
+        <a class="btn btn-p" href="#tarifs">اختر باقتك</a>
+        <a class="btn btn-s" href="#demande">جرّبه 15 يوماً مجاناً</a>
+      </div>
+      <div class="garanties"><span>يعمل دون إنترنت</span><span>نسخ احتياطي تلقائي</span><span>بياناتك على حاسوبك</span></div>
+    </div>
+    <div class="video">
+      <video src="media/publicite.mp4" poster="media/affiche.jpg" controls playsinline preload="none"></video>
+    </div>
+  </div>
+</section>
+
+<section id="tarifs">
+  <div class="wrap">
+    <h2>باقة تناسب <em>كل نادٍ</em></h2>
+    <p class="sous">اختر ما تحتاجه فقط، وأضِف الأقسام متى شئت.</p>
+    <div class="bascule">
+      <div class="astuce">💡 الدفع السنوي أوفر: وفّر حتى <bdi>4 000</bdi> دج</div>
+      <div class="boite">
+        <button type="button" data-p="annee" class="on">سنوياً</button>
+        <button type="button" data-p="mois">شهرياً</button>
+      </div>
+    </div>
+    <div class="offres">
+      <div class="offre" data-f="salle" data-m="1 200" data-a="11 000" data-e="3 400" data-q="917">
+        <h3>قاعة رياضة</h3><div class="pour">Gym · دخول حر</div>
+        <div class="prix"><b><bdi>11 000</bdi></b><span>دج / سنة</span></div><div class="eco"></div>
+        <ul><li>الدخول بمسح البطاقة</li><li>الباقات والتجميد</li><li>المالية والديون</li><li>الملفات الطبية والوثائق</li></ul>
+        <button class="btn btn-s" type="button">اختر هذه الباقة</button>
+      </div>
+      <div class="offre" data-f="club" data-m="1 300" data-a="12 000" data-e="3 600" data-q="1 000">
+        <h3>نادي رياضات</h3><div class="pour">فنون قتالية، سباحة…</div>
+        <div class="prix"><b><bdi>12 000</bdi></b><span>دج / سنة</span></div><div class="eco"></div>
+        <ul><li>الحصص والحضور</li><li>الأحزمة والاختبارات</li><li>شهادات النجاح</li><li>المالية والديون</li></ul>
+        <button class="btn btn-s" type="button">اختر هذه الباقة</button>
+      </div>
+      <div class="offre top" data-f="complet" data-m="1 500" data-a="14 000" data-e="4 000" data-q="1 167">
+        <div class="ruban">⭐ الأكثر اختياراً</div>
+        <h3>الشاملة</h3><div class="pour">كل الأقسام بلا حدود</div>
+        <div class="prix"><b><bdi>14 000</bdi></b><span>دج / سنة</span></div><div class="eco"></div>
+        <ul><li>كل أقسام الباقتين</li><li>أجور المدربين</li><li>الفرق والفئات العمرية</li><li>كل التحديثات القادمة</li></ul>
+        <button class="btn btn-p" type="button">اختر هذه الباقة</button>
+      </div>
+    </div>
+    <div class="bandeau">
+      <div><b>15 يوماً مجاناً</b><span>جرّب النسخة الكاملة قبل أن تقرر</span></div>
+      <div><b>ترقية بالفرق فقط</b><span>من النسخة المبسطة، وبياناتك محفوظة</span></div>
+      <div><b>الأعضاء المؤسسون</b><span><bdi>11 000</bdi> دج للسنة لأول 20 نادياً</span></div>
+    </div>
+  </div>
+</section>
+
+<section style="background:#fff">
+  <div class="wrap">
+    <h2>لماذا <em>UmbrellaClub</em>؟</h2>
+    <p class="sous">مميزات قلّما تجدها في برامج أخرى</p>
+    <div class="atouts">
+      <div class="atout"><i>📱</i><b>الحضور من الهاتف</b><span>امسح بطاقة الرياضي بكاميرا الهاتف، بلا تطبيق من المتجر.</span></div>
+      <div class="atout"><i>📝</i><b>اختبارات من الصفر</b><span>معاييرك وعلاماتك وعتبة النجاح، والنتيجة تُحسب وحدها.</span></div>
+      <div class="atout"><i>🥋</i><b>ترقية الحزام تلقائياً</b><span>بمجرد نجاح الرياضي في الاختبار.</span></div>
+      <div class="atout"><i>🏅</i><b>شهادات النجاح</b><span>جاهزة للطباعة باسم الرياضي وحزامه.</span></div>
+      <div class="atout"><i>🪪</i><b>الدخول بالبطاقة</b><span>النتيجة فوراً: مسموح، مجمّد أو منتهٍ.</span></div>
+      <div class="atout"><i>💳</i><b>دفع عدة أشهر</b><span>ويُحسب المبلغ وتاريخ النهاية تلقائياً.</span></div>
+      <div class="atout"><i>📊</i><b>المالية كاملة</b><span>الصندوق، المصاريف، الديون والحصيلة.</span></div>
+      <div class="atout"><i>🔒</i><b>بياناتك عندك</b><span>على حاسوبك، مع نسخ احتياطي تلقائي.</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>تطبيق الحضور على الهاتف: <em>كيف يعمل؟</em></h2>
+    <p class="sous">بلا متجر، بلا تعقيد: مسح وضغطة.</p>
+    <div class="etapes">
+      <div class="etape"><b>افتح الرابط على هاتفك</b><p>ويمكنك تثبيته على الشاشة الرئيسية بضغطة واحدة.</p></div>
+      <div class="etape"><b>امسح رمز QR من الإعدادات</b><p>يُربط الهاتف بناديك تلقائياً، دون كتابة أي شيء.</p></div>
+      <div class="etape"><b>امسح بطاقات الرياضيين</b><p>وضع الاستقبال أو وضع المدرب، ويعمل حتى بدون إنترنت.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="demande">
+  <div class="wrap">
+    <h2>اطلب <em>رمز التفعيل</em> الآن</h2>
+    <p class="sous">اترك معلوماتك، ونتصل بك خلال 24 ساعة لتفعيل التجربة المجانية.</p>
+    <form id="form" novalidate>
+      <div class="grille">
+        <div class="champ"><label for="nom">الاسم الكامل <i>*</i></label><input id="nom" maxlength="80" autocomplete="name" required></div>
+        <div class="champ"><label for="tel">رقم الهاتف / واتساب <i>*</i></label><input id="tel" class="ltr" inputmode="tel" maxlength="16" placeholder="0555 12 34 56" autocomplete="tel" required></div>
+        <div class="champ"><label for="club">اسم النادي أو القاعة</label><input id="club" maxlength="100"></div>
+        <div class="champ"><label for="wilaya">الولاية</label><input id="wilaya" maxlength="40"></div>
+        <div class="champ large"><label>نوع النادي</label>
+          <div class="choix">
+            <label><input type="radio" name="type" value="SALLE"> قاعة رياضة</label>
+            <label><input type="radio" name="type" value="CLUB"> نادي رياضات</label>
+            <label><input type="radio" name="type" value="MIXTE"> الاثنان معاً</label>
+            <label><input type="radio" name="type" value="AUTRE"> آخر</label>
+          </div></div>
+        <div class="champ"><label for="membres">عدد المنخرطين تقريباً</label>
+          <select id="membres"><option value="">—</option><option value="<50">أقل من 50</option><option value="50-150">50 إلى 150</option>
+            <option value="150-300">150 إلى 300</option><option value=">300">أكثر من 300</option></select></div>
+        <div class="champ"><label for="forfait">الباقة</label>
+          <select id="forfait"><option value="conseil">لست متأكداً — انصحوني</option><option value="salle">قاعة رياضة</option>
+            <option value="club">نادي رياضات</option><option value="complet">الشاملة</option></select></div>
+        <div class="champ"><label for="periode">المدة</label>
+          <select id="periode"><option value="annee">سنوياً (أوفر)</option><option value="mois">شهرياً</option></select></div>
+        <div class="champ"><label for="email">البريد الإلكتروني (اختياري)</label><input id="email" class="ltr" type="email" maxlength="120" autocomplete="email"></div>
+        <div class="champ large"><label for="message">رسالة (اختياري)</label><textarea id="message" rows="3" maxlength="600" placeholder="سؤال، أو وقت يناسبك للاتصال…"></textarea></div>
+        <div class="piege" aria-hidden="true"><label for="site">Site</label><input id="site" tabindex="-1" autocomplete="off"></div>
+        <label class="accord champ large"><input type="checkbox" id="accord">
+          <span>أوافق على أن تستعمل UmbrellaClub هذه المعلومات للتواصل معي بخصوص طلبي فقط. لا تُباع ولا تُشارك مع أي جهة، ويمكنني طلب حذفها في أي وقت عبر الواتساب أو البريد.</span></label>
+      </div>
+      <button class="btn btn-p envoi" type="submit" id="envoi">إرسال الطلب</button>
+      <div class="msg" id="msg"></div>
+    </form>
+  </div>
+</section>
+
+<section style="background:#fff">
+  <div class="wrap">
+    <h2>أسئلة <em>شائعة</em></h2>
+    <div class="faq">
+      <details><summary>هل يحتاج البرنامج إلى الإنترنت؟</summary><p>لا. يعمل البرنامج على حاسوبك دون إنترنت. يلزم الاتصال لحظة التفعيل فقط، وللمزامنة مع تطبيق الهاتف إن استعملته.</p></details>
+      <details><summary>أين تُحفظ بيانات ناديي؟</summary><p>على حاسوبك، مع نسخ احتياطي تلقائي على الحاسوب وفي سحابتك (OneDrive أو Google Drive) إن أردت.</p></details>
+      <details><summary>عندي النسخة المبسطة، هل أفقد بياناتي؟</summary><p>لا. تنتقل بياناتك تلقائياً إلى النسخة الكاملة، وتدفع الفرق فقط.</p></details>
+      <details><summary>كيف تعمل التجربة المجانية؟</summary><p>بعد طلبك نتصل بك ونرسل لك رابط التحميل ورمز تفعيل صالحاً 15 يوماً، بكل الأقسام.</p></details>
+      <details><summary>ما الحاسوب المطلوب؟</summary><p>حاسوب بنظام Windows 64 بت. يعمل حتى على الحواسيب البسيطة.</p></details>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div><div class="marque" style="color:#fff">Umbrella<span>Club</span></div><small>برنامج تسيير النوادي وقاعات الرياضة — صُنع في الجزائر</small></div>
+    <div>💬 واتساب / هاتف: <b><bdi>0554 36 56 15</bdi></b><br>✉ <b><bdi>contactumbrella9@gmail.com</bdi></b></div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  // Supabase : clé PUBLIQUE uniquement (elle ne permet que de déposer une demande via prospect_deposer).
+  const SUPABASE_URL = "https://erhhgfbjygkhgujpzjpd.supabase.co";
+  const API_KEY = "sb_publishable_sG5Ox5GjdDHnOz9zHujQPA_DOfsl4ju";
+  const $ = id => document.getElementById(id);
+
+  // ── Bascule mois / année ──
+  let periode = "annee";
+  function majPrix() {
+    document.querySelectorAll(".bascule button").forEach(b => b.classList.toggle("on", b.dataset.p === periode));
+    document.querySelectorAll(".offre").forEach(o => {
+      o.querySelector(".prix b bdi").textContent = periode === "mois" ? o.dataset.m : o.dataset.a;
+      o.querySelector(".prix span").textContent = periode === "mois" ? "دج / شهر" : "دج / سنة";
+      // nombres dans <bdi> : sinon « 3 400 » s'affiche « 400 3 » dans le texte arabe
+      o.querySelector(".eco").innerHTML = periode === "annee"
+        ? "وفّر <bdi>" + o.dataset.e + "</bdi> دج مقارنة بالدفع الشهري<div class=\"equiv\">أي حوالي <bdi>" + o.dataset.q + "</bdi> دج في الشهر</div>"
+        : "<span class=\"equiv\">أو <bdi>" + o.dataset.a + "</bdi> دج سنوياً، وتوفّر <bdi>" + o.dataset.e + "</bdi> دج</span>";
+    });
+  }
+  document.querySelectorAll(".bascule button").forEach(b => b.addEventListener("click", () => { periode = b.dataset.p; majPrix(); }));
+  majPrix();
+  document.querySelectorAll(".offre .btn").forEach(b => b.addEventListener("click", () => {
+    $("forfait").value = b.closest(".offre").dataset.f;
+    $("periode").value = periode;
+    $("demande").scrollIntoView({ behavior: "smooth" });
+    setTimeout(() => $("nom").focus({ preventScroll: true }), 600);
+  }));
+
+  // ── Provenance (utm de la publicité) ──
+  const q = new URLSearchParams(location.search);
+  const source = [q.get("utm_source"), q.get("utm_campaign"), q.get("utm_content")].filter(Boolean).join(" / ")
+              || (document.referrer ? new URL(document.referrer).hostname : "direct");
+
+  // ── Envoi ──
+  const MESSAGES = {
+    NOM: "اكتب اسمك الكامل.", TELEPHONE: "رقم الهاتف غير صحيح: اكتب 10 أرقام يبدأ بـ 05 أو 06 أو 07.",
+    EMAIL: "البريد الإلكتروني غير صحيح.", CONSENTEMENT: "يجب الموافقة على استعمال معلوماتك للتواصل معك.",
+    DEJA: "استلمنا طلبك من هذا الرقم اليوم، سنتصل بك قريباً. يمكنك أيضاً مراسلتنا على الواتساب.",
+    LIMITE: "عدد الطلبات كبير اليوم. راسلنا مباشرة على الواتساب من فضلك.",
+    INVALIDE: "بعض المعلومات غير صالحة، راجعها من فضلك.", RESEAU: "تعذّر الإرسال. تحقّق من الاتصال بالإنترنت، أو راسلنا على الواتساب."
+  };
+  function afficher(type, texte) { const m = $("msg"); m.className = "msg " + type; m.textContent = texte; }
+  function telNormalise(v) {
+    let d = (v || "").replace(/[^0-9]/g, "");
+    if (/^213[5-7]\d{8}$/.test(d)) d = "0" + d.substring(3);
+    return d;
+  }
+  $("form").addEventListener("submit", async e => {
+    e.preventDefault();
+    if ($("site").value) return;                                  // robot
+    const tel = telNormalise($("tel").value);
+    if ($("nom").value.trim().length < 2) return afficher("err", MESSAGES.NOM);
+    if (!/^0[5-7]\d{8}$/.test(tel)) return afficher("err", MESSAGES.TELEPHONE);
+    const mail = $("email").value.trim();
+    if (mail && !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(mail)) return afficher("err", MESSAGES.EMAIL);
+    if (!$("accord").checked) return afficher("err", MESSAGES.CONSENTEMENT);
+    const type = (document.querySelector('input[name="type"]:checked') || {}).value || "";
+    const corps = {
+      p_nom: $("nom").value.trim(), p_telephone: tel, p_email: mail, p_club_nom: $("club").value.trim(),
+      p_wilaya: $("wilaya").value.trim(), p_type_club: type, p_nb_membres: $("membres").value,
+      p_forfait: $("forfait").value, p_periode: $("periode").value, p_message: $("message").value.trim(),
+      p_source: source.substring(0, 120), p_consentement: true
+    };
+    const btn = $("envoi"); btn.disabled = true; btn.textContent = "جارٍ الإرسال…";
+    try {
+      const res = await fetch(SUPABASE_URL + "/rest/v1/rpc/prospect_deposer", {
+        method: "POST", headers: { "apikey": API_KEY, "Authorization": "Bearer " + API_KEY, "Content-Type": "application/json" },
+        body: JSON.stringify(corps)
+      });
+      const r = res.ok ? await res.json() : "RESEAU";
+      if (r === "OK") {
+        const choix = $("forfait").options[$("forfait").selectedIndex].text;
+        const wa = "https://wa.me/213554365615?text=" + encodeURIComponent("السلام عليكم، أرسلت طلباً من صفحة UmbrellaClub. الاسم: " + corps.p_nom + " — الباقة: " + choix);
+        $("form").innerHTML = '<div class="merci"><div class="gros">✅</div><h3>شكراً، وصلنا طلبك!</h3>'
+          + '<p>سنتصل بك خلال 24 ساعة على الرقم <bdi>' + tel + '</bdi> لتفعيل تجربتك المجانية.</p>'
+          + '<a class="btn btn-wa" style="font-size:17px;padding:12px 22px" target="_blank" rel="noopener" href="' + wa + '">💬 أو راسلنا الآن على الواتساب</a></div>';
+        if (window.fbq) window.fbq("track", "Lead");
+        return;
+      }
+      afficher(r === "DEJA" ? "ok" : "err", MESSAGES[r] || MESSAGES.INVALIDE);
+    } catch (err) {
+      afficher("err", MESSAGES.RESEAU);
+    }
+    btn.disabled = false; btn.textContent = "إرسال الطلب";
+  });
+})();
+</script>
+</body>
+</html>
